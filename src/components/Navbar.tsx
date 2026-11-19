@@ -2,6 +2,7 @@ import { useState } from "react"
 import { Link, NavLink } from "react-router"
 import logo from "../assets/genyx-logo.png"
 import NavLinks from "./NavLinks"
+import { useAuth } from "../features/auth/context/AuthContext"
 
 const Navbar = () => {
 
@@ -10,6 +11,8 @@ const Navbar = () => {
     const closeMenu = () => {
         setMenuOpen(false)
     }
+
+    const { isAuthenticated, isLoading } = useAuth()
 
     return (
         <nav className="sticky top-0 z-40 h-16 w-full bg-white">
@@ -43,17 +46,19 @@ const Navbar = () => {
 
                 <div className="hidden lg:flex items-center gap-6">
 
-                    <NavLink
-                        to="/sign-in"
-                        className={({ isActive }) =>
-                            `text-[15px] hover:text-[#0B2535] transition-colors duration-200 ${isActive
-                                ? "font-bold text-[#0B2535]"
-                                : "font-normal text-[#526A79]"
-                            }`
-                        }
-                    >
-                        Sign in
-                    </NavLink>
+                    {!isLoading && !isAuthenticated && (
+                        <NavLink
+                            to="/sign-in"
+                            className={({ isActive }) =>
+                                `text-[15px] hover:text-[#0B2535] transition-colors duration-200 ${isActive
+                                    ? "font-bold text-[#0B2535]"
+                                    : "font-normal text-[#526A79]"
+                                }`
+                            }
+                        >
+                            Sign in
+                        </NavLink>
+                    )}
 
 
                     <Link
@@ -118,8 +123,8 @@ const Navbar = () => {
 
                 <div
                     className={`absolute inset-0 bg-black/20 transition-opacity duration-300 ${menuOpen
-                            ? "opacity-100"
-                            : "opacity-0"
+                        ? "opacity-100"
+                        : "opacity-0"
                         }`}
                     onClick={closeMenu}
                     aria-hidden="true"
@@ -127,8 +132,8 @@ const Navbar = () => {
 
                 <div
                     className={`absolute right-0 top-0 h-full w-60 bg-white shadow-xl transition-transform duration-300 ease-out ${menuOpen
-                            ? "translate-x-0"
-                            : "translate-x-full"
+                        ? "translate-x-0"
+                        : "translate-x-full"
                         }`}
                 >
 
@@ -168,18 +173,20 @@ const Navbar = () => {
                             closeMenu={closeMenu}
                         />
 
-                        <NavLink
-                            to="/sign-in"
-                            onClick={closeMenu}
-                            className={({ isActive }) =>
-                                `text-[15px] ${isActive
-                                    ? "font-bold text-[#0B2535]"
-                                    : "font-normal text-[#526A79]"
-                                }`
-                            }
-                        >
-                            Sign in
-                        </NavLink>
+                        {!isLoading && !isAuthenticated && (
+                            <NavLink
+                                to="/sign-in"
+                                onClick={closeMenu}
+                                className={({ isActive }) =>
+                                    `text-[15px] ${isActive
+                                        ? "font-bold text-[#0B2535]"
+                                        : "font-normal text-[#526A79]"
+                                    }`
+                                }
+                            >
+                                Sign in
+                            </NavLink>
+                        )}
 
                         <Link
                             to="/analysis"
