@@ -1,4 +1,8 @@
-import { createContext, useContext, type PropsWithChildren, } from "react"
+import {
+  createContext,
+  useContext,
+  type PropsWithChildren,
+} from "react"
 
 import type { LoginRequest, UserInfo } from "../types/authTypes"
 

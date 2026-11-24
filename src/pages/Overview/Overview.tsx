@@ -4,6 +4,7 @@ import { useSidebar } from "../../hooks/useSidebar"
 import { useInView } from "../../hooks/useInView"
 import OverviewHeader from "./OverviewHeader"
 import OverviewIntro from "./OverviewIntro"
+import PatientProfile from "./PatientProfile"
 
 const mockStats = [
     { title: "Total Samples Analyzed", value: "24", change: "+4 this month", type: "neutral" },
@@ -37,6 +38,8 @@ const Overview = () => {
 
                         <OverviewIntro />
 
+                        <PatientProfile />
+
                         <div
                             ref={statsRef}
                             className={`grid grid-cols-1 sm:grid-cols-3 gap-4 transition-all duration-1000 ease-out ${statsInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
@@ -62,7 +65,7 @@ const Overview = () => {
                             ref={activityRef}
                             className={`rounded-2xl border border-[#DDE7EA] bg-white shadow-2xs overflow-hidden transition-all duration-1000 ease-out ${activityInView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
                                 }`}
-                            >
+                        >
                             <div className="flex items-center justify-between px-5 py-4 border-b border-[#E1E9EC]">
                                 <div>
                                     <h2 className="text-[15px] sm:text-[16px] font-bold text-[#0B2535]">Recent Sample Reports</h2>
