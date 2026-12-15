@@ -5,6 +5,7 @@ import type {
     AnalysisStatusResponse,
     PatientResultsResponse,
     TriggerAnalysisResponse,
+    GeneResult,
 } from "../types/patientTypes"
 
 export async function getMyPatientApi(): Promise<PatientResponse> {
@@ -30,6 +31,51 @@ export async function getPatientResultsApi(
 ): Promise<PatientResultsResponse> {
     const response = await apiClient.get<PatientResultsResponse>(
         `/api/patients/${encodeURIComponent(patientId)}/results`
+    )
+
+    return response.data
+}
+
+export async function getPatientGeneResultApi(
+    patientId: string,
+    gene: string
+): Promise<GeneResult> {
+    const response = await apiClient.get<GeneResult>(
+        `/api/patients/${encodeURIComponent(patientId)}/results/${encodeURIComponent(gene)}`
+    )
+
+    return response.data
+}
+
+export async function getPatientGenePlotApi(
+    patientId: string,
+    gene: string
+): Promise<Blob> {
+    const response = await apiClient.get<Blob>(
+        `/api/patients/${encodeURIComponent(patientId)}/results/${encodeURIComponent(gene)}/plot`,
+        { responseType: "blob" }
+    )
+
+    return response.data
+}
+
+export async function downloadPatientReportPdfApi(
+    patientId: string
+): Promise<Blob> {
+    const response = await apiClient.get<Blob>(
+        `/api/patients/${encodeURIComponent(patientId)}/report/pdf`,
+        { responseType: "blob" }
+    )
+
+    return response.data
+}
+
+export async function downloadPatientReportCsvApi(
+    patientId: string
+): Promise<Blob> {
+    const response = await apiClient.get<Blob>(
+        `/api/patients/${encodeURIComponent(patientId)}/report/csv`,
+        { responseType: "blob" }
     )
 
     return response.data

@@ -27,10 +27,8 @@ export const getCurrentUserApi = async (): Promise<UserInfo> => {
   return response.data
 }
 
+// TODO: Implement refresh token and Logout logic in the future
+
 export const logoutApi = async (): Promise<void> => {
-  try {
-    await apiClient.post("/api/auth/logout")
-  } finally {
-    tokenStorage.clearTokens()
-  }
+  await apiClient.post("/api/auth/logout")
 }

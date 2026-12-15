@@ -21,6 +21,7 @@ export function useAnalysisStatus(patientId: string | undefined) {
       const status = query.state.data?.status?.toLowerCase()
 
       if (
+        status === "complete" ||
         status === "completed" ||
         status === "failed" ||
         status === "error"

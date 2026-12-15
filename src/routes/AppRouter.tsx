@@ -9,6 +9,7 @@ import UploadPage from "../pages/UploadPage/UploadPage"
 import Reports from "../pages/Reports/Reports"
 import Overview from "../pages/Overview/Overview"
 import SignIn from "../pages/SignIn/SignIn"
+import ProcessingPage from "../pages/ProcessingPage/ProcessingPage"
 
 import ProtectedRoute from "./ProtectedRoute"
 
@@ -22,6 +23,9 @@ const AppRouter = () => {
 
       <Route element={<ProtectedRoute />}>
         <Route path="/analysis" element={<UploadPage />} />
+
+        <Route path="/analysis/processing" element={<ProcessingPage />} />
+
         <Route path="/reports" element={<Reports />} />
         <Route path="/overview" element={<Overview />} />
         <Route path="/resources" element={<Resources />} />
@@ -29,7 +33,7 @@ const AppRouter = () => {
 
       <Route path="*" element={<NotFound />} />
     </Routes>
-  ) 
+  )
 }
 
 export default AppRouter

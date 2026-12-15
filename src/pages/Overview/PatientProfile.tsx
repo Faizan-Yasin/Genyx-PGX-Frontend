@@ -126,7 +126,7 @@ const PatientProfile = () => {
                     ? "translate-y-0 opacity-100"
                     : "translate-y-5 opacity-0"
                 }`}
-        >
+         >
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h2 className="text-[15px] font-bold text-[#0B2535]">

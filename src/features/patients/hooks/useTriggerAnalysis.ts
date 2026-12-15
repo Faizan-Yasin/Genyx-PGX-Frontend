@@ -2,22 +2,25 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 
 import { triggerPatientAnalysisApi } from "../api/patientApi"
 import { ANALYSIS_STATUS_QUERY_KEY } from "./useAnalysisStatus"
+import { MY_PATIENT_QUERY_KEY } from "./useMyPatient"
 
 export function useTriggerAnalysis() {
-  const queryClient = useQueryClient()
+    const queryClient = useQueryClient()
 
-  return useMutation({
-    mutationFn: (patientId: string) =>
-      triggerPatientAnalysisApi(patientId),
+    return useMutation({
+        mutationFn: (patientId: string) =>
+            triggerPatientAnalysisApi(patientId),
 
-    onSuccess: (_data, patientId) => {
-      queryClient.invalidateQueries({
-        queryKey: [...ANALYSIS_STATUS_QUERY_KEY, patientId],
-      })
+        onSuccess: async (_data, patientId) => {
+            await Promise.all([
+                queryClient.invalidateQueries({
+                    queryKey: [...ANALYSIS_STATUS_QUERY_KEY, patientId],
+                }),
 
-      queryClient.invalidateQueries({
-        queryKey: ["patients", "me"],
-      })
-    },
-  })
+                queryClient.invalidateQueries({
+                    queryKey: MY_PATIENT_QUERY_KEY,
+                }),
+            ])
+        },
+    })
 }

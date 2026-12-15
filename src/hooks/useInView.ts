@@ -1,26 +1,35 @@
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 
 export const useInView = <T extends HTMLElement = HTMLDivElement>() => {
-    const ref = useRef<T | null>(null)
+    const [element, setElement] = useState<T | null>(null)
     const [isInView, setIsInView] = useState(false)
 
+    const ref = useCallback((node: T | null) => {
+        setElement(node)
+    }, [])
+
     useEffect(() => {
+        if (!element || isInView) return
+
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
                     setIsInView(true)
-                    if (ref.current) observer.unobserve(ref.current)
+                    observer.unobserve(entry.target)
                 }
             },
-            { threshold: 0.1 }
+            {
+                threshold: 0,
+                rootMargin: "0px",
+            }
         )
 
-        if (ref.current) {
-            observer.observe(ref.current)
-        }
+        observer.observe(element)
 
-        return () => observer.disconnect()
-    }, [])
+        return () => {
+            observer.disconnect()
+        }
+    }, [element, isInView])
 
     return { ref, isInView }
 }

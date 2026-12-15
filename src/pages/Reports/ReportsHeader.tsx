@@ -1,10 +1,16 @@
-import type { Dispatch, SetStateAction } from 'react'
+import type { Dispatch, SetStateAction } from "react"
 
 type ReportsHeaderProps = {
     setIsSidebarOpen: Dispatch<SetStateAction<boolean>>
+    patientName?: string
+    patientInitials?: string
 }
 
-const ReportsHeader = ({ setIsSidebarOpen }: ReportsHeaderProps) => {
+const ReportsHeader = ({
+    setIsSidebarOpen,
+    patientName,
+    patientInitials = "GX",
+}: ReportsHeaderProps) => {
     return (
         <header className="flex h-16 shrink-0 items-center justify-between border-b border-[#E1E9EC] bg-white px-3 sm:px-6">
             <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -29,11 +35,13 @@ const ReportsHeader = ({ setIsSidebarOpen }: ReportsHeaderProps) => {
             </div>
 
             <div className="flex items-center gap-2 sm:gap-4 shrink-0">
-                <span className="hidden rounded-md bg-[#F2F6F7] px-3 py-1 text-[11px] font-semibold text-[#526A79] sm:block">
-                    Demo workspace
-                </span>
+                {patientName && (
+                    <span className="hidden rounded-md bg-[#F2F6F7] px-3 py-1 text-[11px] font-semibold text-[#526A79] sm:block">
+                        {patientName}
+                    </span>
+                )}
                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EAF5F2] text-[10px] font-bold text-[#28766F]">
-                    GX
+                    {patientInitials}
                 </div>
             </div>
         </header>
